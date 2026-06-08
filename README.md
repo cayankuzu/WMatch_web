@@ -19,6 +19,8 @@ Yayın öncesi yapman gereken minimum işler:
    - `https://senin-domainin.com/auth/verify/`
    - `https://senin-domainin.com/auth/reset-password/`
    - Gerekirse GitHub Pages veya preview domain varyasyonları
+6. Supabase Dashboard > Authentication > Providers > Email altında `Confirm email` ayarını açık tut.
+7. Şifre sıfırlama ve doğrulama maillerinde kullanılan template'lerin varsayılan Supabase akışını bozmadığından emin ol.
 
 Notlar:
 - `auth` altındaki sayfalar menüde öne çıkarılmaz; yalnızca e-posta akışları için kullanılır.
