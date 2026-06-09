@@ -7,12 +7,12 @@ Kapsam:
 - `child-safety.html`: Çocuk güvenliği standardı
 - `account-deletion.html`: Uygulama dışı hesap silme talebi
 - `terms.html`: Kullanım şartları
-- `auth/verify/`: E-posta doğrulama ara sayfası
-- `auth/reset-password/`: Şifre sıfırlama ara sayfası
+- `auth/verify/`: E-posta doğrulama sayfası
+- `auth/reset-password/`: Web üzerinden şifre yenileme sayfası
 
 Yayın öncesi yapman gereken minimum işler:
 1. `assets/config.example.js` dosyasını `assets/config.js` olarak kopyala.
-2. Destek e-postalarını ve mağaza linklerini kendi gerçek değerlerinle güncelle.
+2. `supabaseUrl`, `supabaseAnonKey`, destek e-postaları ve mağaza linklerini kendi gerçek değerlerinle güncelle.
 3. Bu klasörü GitHub Pages, Vercel veya Netlify gibi public bir hosta yayınla.
 4. Mobil uygulamadaki `src/shared/config/publicWeb.ts` içindeki `PUBLIC_WEB_BASE_URL` değerini bu yayınlanan alan adıyla değiştir.
 5. Supabase Dashboard > Authentication > URL Configuration bölümünde aşağıdaki URL'leri Redirect URLs listesine ekle:
@@ -24,4 +24,5 @@ Yayın öncesi yapman gereken minimum işler:
 
 Notlar:
 - `auth` altındaki sayfalar menüde öne çıkarılmaz; yalnızca e-posta akışları için kullanılır.
+- `auth/reset-password/` sayfası yeni şifreyi iki kez ister ve Supabase recovery akışını doğrudan web sayfasında tamamlar.
 - Bu klasör tek başına statik yayın içindir; mobil uygulamanın private kalmasına engel olmaz.
