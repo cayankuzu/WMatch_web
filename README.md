@@ -1,28 +1,60 @@
-# WMatch_web
+# WMatch web
 
-Bu klasör WMatch için public yayınlanacak statik web yüzeyidir.
+WMatch’in public ürün landing’i, yasal/güvenlik sayfaları ve Supabase e-posta doğrulama/şifre sıfırlama yüzeyidir.
 
-Kapsam:
-- `privacy.html`: Gizlilik politikası
-- `child-safety.html`: Çocuk güvenliği standardı
-- `account-deletion.html`: Uygulama dışı hesap silme talebi
-- `terms.html`: Kullanım şartları
-- `auth/verify/`: E-posta doğrulama sayfası
-- `auth/reset-password/`: Web üzerinden şifre yenileme sayfası
+Canlı adres: <https://cayankuzu.github.io/WMatch_web/>
 
-Yayın öncesi yapman gereken minimum işler:
-1. `assets/config.example.js` dosyasını `assets/config.js` olarak kopyala.
-2. `supabaseUrl`, `supabaseAnonKey`, destek e-postaları ve mağaza linklerini kendi gerçek değerlerinle güncelle.
-3. Bu klasörü GitHub Pages, Vercel veya Netlify gibi public bir hosta yayınla.
-4. Mobil uygulamadaki `src/shared/config/publicWeb.ts` içindeki `PUBLIC_WEB_BASE_URL` değerini bu yayınlanan alan adıyla değiştir.
-5. Supabase Dashboard > Authentication > URL Configuration bölümünde aşağıdaki URL'leri Redirect URLs listesine ekle:
-   - `https://senin-domainin.com/auth/verify/`
-   - `https://senin-domainin.com/auth/reset-password/`
-   - Gerekirse GitHub Pages veya preview domain varyasyonları
-6. Supabase Dashboard > Authentication > Providers > Email altında `Confirm email` ayarını açık tut.
-7. Şifre sıfırlama ve doğrulama maillerinde kullanılan template'lerin varsayılan Supabase akışını bozmadığından emin ol.
+## Route’lar
 
-Notlar:
-- `auth` altındaki sayfalar menüde öne çıkarılmaz; yalnızca e-posta akışları için kullanılır.
-- `auth/reset-password/` sayfası yeni şifreyi iki kez ister ve Supabase recovery akışını doğrudan web sayfasında tamamlar.
-- Bu klasör tek başına statik yayın içindir; mobil uygulamanın private kalmasına engel olmaz.
+- `/` — Figma tasarımına uygun ürün landing’i ve gerçek uygulama mock’u
+- `/support.html` — destek ve güvenlik iletişim merkezi
+- `/privacy.html` — gizlilik / KVKK politikası
+- `/child-safety.html` — çocuk güvenliği standardı
+- `/account-deletion.html` — hesap silme ve veri kaldırma talebi
+- `/terms.html` — kullanım şartları
+- `/auth/verify/` — Supabase e-posta doğrulama akışı
+- `/auth/reset-password/` — Supabase recovery ve yeni şifre akışı
+- `/404.html` — GitHub Pages özel 404 sayfası
+
+## Yerel çalıştırma
+
+Proje statik olduğu için depo kökünü herhangi bir statik sunucuyla açabilirsin:
+
+```powershell
+python -m http.server 4187 --bind 127.0.0.1
+```
+
+Ardından `http://127.0.0.1:4187/` adresini aç.
+
+## Yapılandırma
+
+`assets/config.js` yalnızca public istemci değerlerini içerir:
+
+- Supabase URL ve anon key
+- Uygulama deep link’i
+- Destek, gizlilik ve güvenlik e-postaları
+- Gerçek yayınlandıklarında mağaza URL’leri
+
+Service-role key veya private secret bu dosyaya eklenmemelidir. Yeni ortam kurulumunda `assets/config.example.js` şablon olarak kullanılabilir.
+
+Mağaza URL’leri yayınlanana kadar landing’de yalnızca doğru “Yakında” durumu gösterilir.
+
+## Yayın
+
+GitHub Pages depo kökünü `main` dalından yayınlar. `main` dalına gönderilen doğrulanmış commit Pages build’ini otomatik başlatır.
+
+Supabase Dashboard → Authentication → URL Configuration alanında şunlar Redirect URLs listesinde bulunmalıdır:
+
+- `https://cayankuzu.github.io/WMatch_web/auth/verify/`
+- `https://cayankuzu.github.io/WMatch_web/auth/reset-password/`
+
+Mobil uygulamadaki `PUBLIC_WEB_BASE_URL` bu canlı base URL ile aynı kalmalıdır.
+
+## Tasarım ve QA belgeleri
+
+- `docs/redesign/WMATCH_AUDIT.md`
+- `docs/redesign/WMATCH_DESIGN.md`
+- `docs/redesign/WMATCH_CONTENT.md`
+- `docs/redesign/WMATCH_MEDIA_POLICY.md`
+- `docs/redesign/WMATCH_QA.md`
+- `docs/ASSET_LICENSES.md`

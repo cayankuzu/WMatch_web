@@ -3,72 +3,44 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>WMatch | Hesap Silme</title>
+    <meta name="theme-color" content="#fafaf8" />
     <meta name="description" content="WMatch hesap silme ve veri kaldırma talep sayfası." />
+    <title>WMatch | Hesap Silme</title>
+    <link rel="icon" type="image/png" href="./assets/wmatch/icons/wmatch-app-icon.png" />
     <link rel="stylesheet" href="./assets/styles.css" />
     <script src="./assets/config.js" defer></script>
     <script src="./assets/app.js" defer></script>
   </head>
   <body>
-    <header class="site-header">
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header utility-header">
       <div class="site-header-inner">
-        <a class="brand" href="./index.html">
-          <span class="brand-mark">W</span>
-          <span class="brand-copy">WMatch<small>Hesap Silme</small></span>
-        </a>
-        <nav class="nav-links">
-          <a class="nav-link" href="./privacy.html">Gizlilik</a>
-          <a class="nav-link" href="./terms.html">Şartlar</a>
-        </nav>
+        <a class="brand" href="./index.html" aria-label="WMatch ana sayfa"><img class="brand-icon" src="./assets/wmatch/icons/wmatch-app-icon.png" width="44" height="44" alt="" /><span class="brand-name">WMatch</span></a>
+        <nav class="utility-nav" aria-label="Yardımcı sayfalar"><a href="./index.html">Ana Sayfa</a><a href="./privacy.html">Gizlilik</a><a href="./child-safety.html">Çocuk Güvenliği</a><a href="./account-deletion.html" aria-current="page">Hesap Silme</a></nav>
+        <details class="utility-menu"><summary>Menü</summary><nav aria-label="Mobil yardımcı sayfalar"><a href="./index.html">Ana Sayfa</a><a href="./privacy.html">Gizlilik</a><a href="./child-safety.html">Çocuk Güvenliği</a><a href="./account-deletion.html" aria-current="page">Hesap Silme</a><a href="./terms.html">Şartlar</a><a href="./support.html">Destek</a></nav></details>
       </div>
     </header>
 
-    <main class="section">
-      <div class="page-shell">
-        <div class="section-heading">
-          <h2>Hesap silme ve veri kaldırma talebi</h2>
-          <p class="policy-intro">
-            WMatch hesabını uygulama içinden silebilirsin. Uygulamaya erişemiyorsan bu sayfa üzerinden de hesap silme
-            talebi başlatabilirsin.
-          </p>
-        </div>
-
-        <div class="detail-grid">
-          <article class="detail-card">
-            <h3>Uygulama içinden silme</h3>
-            <ul class="bullet-list">
-              <li>Profil ekranını aç.</li>
-              <li>Ayarlar veya hesap alanından silme akışını başlat.</li>
-              <li>Onay verdiğinde hesap ve ilişkili veriler silme sürecine alınır.</li>
-            </ul>
-          </article>
-
-          <article class="detail-card">
-            <h3>Web üzerinden talep</h3>
-            <ul class="bullet-list">
-              <li>Hesabına bağlı e-posta adresiyle talep göndermelisin.</li>
-              <li>Talep içinde kullanıcı adını ve mümkünse kayıtlı e-posta adresini belirt.</li>
-              <li>Kimlik doğrulama gerekirse ek teyit istenebilir.</li>
-            </ul>
-            <div class="button-row">
-              <a
-                class="button primary"
-                data-privacy-email-link
-                href="#"
-              >
-                E-posta ile hesap silme talebi gönder
-              </a>
-            </div>
-          </article>
-
-          <article class="detail-card">
-            <h3>Silme sonrası</h3>
-            <ul class="bullet-list">
-              <li>Hesap erişimi kapanır.</li>
-              <li>Profil ve kullanıcı içerikleri silinir veya anonimleştirilir.</li>
-              <li>Yasal veya güvenlik gerekleri dışında gereksiz veri tutulmaz.</li>
-            </ul>
-          </article>
+    <main class="utility-main" id="main-content">
+      <div class="utility-shell">
+        <header class="utility-heading">
+          <h1>Hesap silme ve veri kaldırma talebi</h1>
+          <p class="utility-intro">WMatch hesabını uygulama içinden silebilirsin. Uygulamaya erişemiyorsan bu sayfa üzerinden de hesap silme talebi başlatabilirsin.</p>
+        </header>
+        <div class="legal-grid">
+          <section class="legal-card">
+            <h2>Uygulama içinden silme</h2>
+            <ul class="legal-list"><li>Profil ekranını aç.</li><li>Ayarlar veya hesap alanından silme akışını başlat.</li><li>Onay verdiğinde hesap ve ilişkili veriler silme sürecine alınır.</li></ul>
+          </section>
+          <section class="legal-card">
+            <h2>Web üzerinden talep</h2>
+            <ul class="legal-list"><li>Hesabına bağlı e-posta adresiyle talep göndermelisin.</li><li>Talep içinde kullanıcı adını ve mümkünse kayıtlı e-posta adresini belirt.</li><li>Kimlik doğrulama gerekirse ek teyit istenebilir.</li></ul>
+            <div class="legal-actions"><a class="button button-primary" data-privacy-email-link href="mailto:privacy@wmatch.app">E-posta ile hesap silme talebi gönder</a></div>
+          </section>
+          <section class="legal-card">
+            <h2>Silme sonrası</h2>
+            <ul class="legal-list"><li>Hesap erişimi kapanır.</li><li>Profil ve kullanıcı içerikleri silinir veya anonimleştirilir.</li><li>Yasal veya güvenlik gerekleri dışında gereksiz veri tutulmaz.</li></ul>
+          </section>
         </div>
       </div>
     </main>

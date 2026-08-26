@@ -3,33 +3,36 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>WMatch | E-posta Dogrulama</title>
-    <meta name="description" content="WMatch e-posta dogrulama sayfasi." />
+    <meta name="theme-color" content="#fafaf8" />
+    <meta name="description" content="WMatch e-posta doğrulama sayfası." />
+    <title>WMatch | E-posta Doğrulama</title>
+    <link rel="icon" type="image/png" href="../../assets/wmatch/icons/wmatch-app-icon.png" />
     <link rel="stylesheet" href="../../assets/styles.css" />
     <script src="../../assets/config.js" defer></script>
     <script src="../../assets/app.js" defer></script>
   </head>
   <body data-auth-type="verify">
-    <main class="auth-shell">
-      <section class="page-shell card auth-card">
-        <span class="eyebrow">WMatch Guvenli Giris</span>
-        <h1>Hesabin dogrulaniyor</h1>
-        <p class="policy-intro" data-auth-summary>
-          Dogrulama tamamlaninca sonucu bu sayfada goreceksin. Istersen daha sonra uygulamaya donebilirsin.
-        </p>
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header utility-header">
+      <div class="site-header-inner">
+        <a class="brand" href="../../index.html" aria-label="WMatch ana sayfa"><img class="brand-icon" src="../../assets/wmatch/icons/wmatch-app-icon.png" width="44" height="44" alt="" /><span class="brand-name">WMatch</span></a>
+        <nav class="utility-nav" aria-label="Yardımcı sayfalar"><a href="../../index.html">Ana Sayfa</a><a href="../../privacy.html">Gizlilik</a><a href="../../child-safety.html">Çocuk Güvenliği</a><a href="../../account-deletion.html">Hesap Silme</a></nav>
+        <details class="utility-menu"><summary>Menü</summary><nav aria-label="Mobil yardımcı sayfalar"><a href="../../index.html">Ana Sayfa</a><a href="../../privacy.html">Gizlilik</a><a href="../../child-safety.html">Çocuk Güvenliği</a><a href="../../account-deletion.html">Hesap Silme</a><a href="../../support.html">Destek</a></nav></details>
+      </div>
+    </header>
 
-        <div class="auth-stack">
-          <div class="auth-panel">
-            <span class="auth-status success" data-auth-status>Baglanti isleniyor</span>
-            <p class="auth-note" data-auth-detail>
-              E-posta dogrulama istegin kontrol ediliyor.
-            </p>
-          </div>
-
-          <div class="button-row">
-            <a class="button primary" data-open-app href="#">Uygulamayi ac</a>
-            <a class="button secondary" href="../../index.html">Destek merkezine don</a>
-          </div>
+    <main class="auth-shell" id="main-content">
+      <section class="auth-card" aria-live="polite">
+        <span class="auth-kicker">WMatch Hesap Güvenliği</span>
+        <h1 data-auth-title>Bağlantı işleniyor</h1>
+        <p class="auth-summary" data-auth-summary>E-posta doğrulama isteğin kontrol ediliyor.</p>
+        <div class="auth-panel warning" data-auth-panel>
+          <span class="auth-status warning" data-auth-status>Bağlantı işleniyor</span>
+          <p class="auth-detail" data-auth-detail>İşlem tamamlanınca sonucu burada göreceksin.</p>
+        </div>
+        <div class="auth-actions">
+          <a class="button button-primary" data-open-app href="wmatch://auth/callback">Uygulamayı aç</a>
+          <a class="button button-secondary" href="../../support.html">Destek merkezine dön</a>
         </div>
       </section>
     </main>

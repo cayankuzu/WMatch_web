@@ -85,21 +85,21 @@
     const normalized = String(message || '').toLowerCase();
 
     if (!normalized) {
-      return 'Baglanti dogrulanamadi. E-postandaki en guncel linki yeniden acmayi dene.';
+      return 'Bağlantı doğrulanamadı. E-postandaki en güncel bağlantıyı yeniden açmayı dene.';
     }
 
     if (normalized.includes('expired') || normalized.includes('invalid') || normalized.includes('otp')) {
       return authType === 'reset'
-        ? 'Bu sifre sifirlama baglantisi artik gecerli degil. Uygulamadan yeni bir baglanti isteyip tekrar dene.'
-        : 'Bu dogrulama baglantisi artik gecerli degil. Yeni bir dogrulama e-postasi isteyip tekrar dene.';
+        ? 'Bu şifre sıfırlama bağlantısı artık geçerli değil. Uygulamadan yeni bir bağlantı isteyip tekrar dene.'
+        : 'Bu doğrulama bağlantısı artık geçerli değil. Yeni bir doğrulama e-postası isteyip tekrar dene.';
     }
 
     if (normalized.includes('same password')) {
-      return 'Yeni sifren mevcut sifrenle ayni olamaz.';
+      return 'Yeni şifren mevcut şifrenle aynı olamaz.';
     }
 
     if (normalized.includes('weak password')) {
-      return `Sifre ${minPasswordLength}-${maxPasswordLength} karakter arasinda olmali.`;
+      return `Şifre ${minPasswordLength}-${maxPasswordLength} karakter arasında olmalı.`;
     }
 
     return message;
@@ -107,21 +107,32 @@
 
   function validatePassword(password, confirmation) {
     if (password.length < minPasswordLength) {
-      return `Sifre en az ${minPasswordLength} karakter olmali.`;
+      return `Şifre en az ${minPasswordLength} karakter olmalı.`;
     }
 
     if (password.length > maxPasswordLength) {
-      return `Sifre en fazla ${maxPasswordLength} karakter olabilir.`;
+      return `Şifre en fazla ${maxPasswordLength} karakter olabilir.`;
     }
 
     if (password !== confirmation) {
-      return 'Girdigin iki sifre birbiriyle eslesmiyor.';
+      return 'Girdiğin iki şifre birbiriyle eşleşmiyor.';
     }
 
     return null;
   }
 
   function setAuthState(statusNode, summaryNode, detailNode, state) {
+    const titleNode = document.querySelector('[data-auth-title]');
+    const panelNode = document.querySelector('[data-auth-panel]');
+
+    if (titleNode && state.title) {
+      titleNode.textContent = state.title;
+    }
+
+    if (panelNode) {
+      panelNode.className = `auth-panel ${state.variant}`;
+    }
+
     if (statusNode) {
       statusNode.className = `auth-status ${state.variant}`;
       statusNode.textContent = state.status;
@@ -147,7 +158,7 @@
 
   async function getSupabaseClient() {
     if (!config.supabaseUrl || !config.supabaseAnonKey) {
-      throw new Error('Supabase auth ayarlari eksik.');
+      throw new Error('Supabase doğrulama ayarları eksik.');
     }
 
     if (!supabaseClientPromise) {
@@ -174,7 +185,7 @@
     const errorCode = readAuthParam('error_code');
 
     if (errorDescription || errorCode) {
-      throw new Error(errorDescription || errorCode || 'Baglanti dogrulanamadi.');
+      throw new Error(errorDescription || errorCode || 'Bağlantı doğrulanamadı.');
     }
 
     const supabase = await getSupabaseClient();
@@ -190,7 +201,7 @@
       }
 
       if (!matchesExpectedType(expectedType, type)) {
-        throw new Error('Baglanti beklenen islem icin olusturulmamis.');
+        throw new Error('Bağlantı beklenen işlem için oluşturulmamış.');
       }
 
       stripAuthParamsFromUrl();
@@ -201,7 +212,7 @@
 
     if (tokenHash && otpType) {
       if (!matchesExpectedType(expectedType, otpType)) {
-        throw new Error('Baglanti beklenen islem icin olusturulmamis.');
+        throw new Error('Bağlantı beklenen işlem için oluşturulmamış.');
       }
 
       const { error } = await supabase.auth.verifyOtp({
@@ -222,7 +233,7 @@
     } = await supabase.auth.getSession();
 
     if (!session) {
-      throw new Error('Baglanti eksik veya gecersiz gorunuyor.');
+      throw new Error('Bağlantı eksik veya geçersiz görünüyor.');
     }
 
     return supabase;
@@ -263,9 +274,10 @@
 
     setAuthState(statusNode, summaryNode, detailNode, {
       variant: 'warning',
-      status: 'Baglanti dogrulaniyor',
-      summary: 'Sifirlama baglantin kontrol ediliyor.',
-      detail: 'Dogrulama tamamlaninca yeni sifreni bu sayfada girebileceksin.',
+      title: 'Bağlantı doğrulanıyor',
+      status: 'Bağlantı doğrulanıyor',
+      summary: 'Güvenli sıfırlama bağlantın kontrol ediliyor.',
+      detail: 'İşlem tamamlanınca form açılacak.',
     });
 
     let supabase;
@@ -275,8 +287,9 @@
     } catch (error) {
       setAuthState(statusNode, summaryNode, detailNode, {
         variant: 'error',
-        status: 'Baglanti kullanilamiyor',
-        summary: 'Sifre sifirlama baglantisi kullanilamadi.',
+        title: 'Bağlantı kullanılamıyor',
+        status: 'Bağlantı kullanılamıyor',
+        summary: 'Sıfırlama bağlantısı geçersiz veya süresi dolmuş.',
         detail: humanizeAuthError(error instanceof Error ? error.message : '', 'reset'),
       });
       return;
@@ -285,9 +298,10 @@
     setHidden(formNode, false);
     setAuthState(statusNode, summaryNode, detailNode, {
       variant: 'success',
-      status: 'Baglanti dogrulandi',
-      summary: 'Yeni sifreni iki kez girerek hemen guncelleyebilirsin.',
-      detail: `Sifre ${minPasswordLength}-${maxPasswordLength} karakter arasinda olmali.`,
+      title: 'Bağlantı doğrulandı',
+      status: 'Bağlantı doğrulandı',
+      summary: 'Yeni şifreni iki kez girerek güncelleyebilirsin.',
+      detail: `Şifren ${minPasswordLength} ile ${maxPasswordLength} karakter arasında olmalı.`,
     });
 
     formNode.addEventListener('submit', async (event) => {
@@ -300,14 +314,22 @@
       if (validationError) {
         setAuthState(statusNode, summaryNode, detailNode, {
           variant: 'error',
-          status: 'Sifre guncellenemedi',
-          summary: 'Girdigin sifreler kabul edilmedi.',
+          title: 'Şifre güncellenemedi',
+          status: 'Şifre güncellenemedi',
+          summary: 'Girdiğin şifreler kabul edilmedi.',
           detail: validationError,
         });
         return;
       }
 
-      setButtonBusy(submitNode, 'Guncelleniyor...', 'Sifreyi guncelle', true);
+      setButtonBusy(submitNode, 'Güncelleniyor...', 'Şifreyi güncelle', true);
+      setAuthState(statusNode, summaryNode, detailNode, {
+        variant: 'warning',
+        title: 'Güncelleniyor...',
+        status: 'Güncelleniyor...',
+        summary: 'Yeni şifren güvenli biçimde kaydediliyor.',
+        detail: 'Bu sayfayı kapatma.',
+      });
 
       try {
         const { error } = await supabase.auth.updateUser({ password });
@@ -320,9 +342,10 @@
         setHidden(openButton, false);
         setAuthState(statusNode, summaryNode, detailNode, {
           variant: 'success',
-          status: 'Sifren guncellendi',
-          summary: 'Yeni sifren kaydedildi.',
-          detail: 'Artik WMatch uygulamasina donup yeni sifrenle giris yapabilirsin.',
+          title: 'Şifren güncellendi',
+          status: 'Şifren güncellendi',
+          summary: 'Yeni şifren kaydedildi.',
+          detail: 'Artık WMatch uygulamasına dönüp yeni şifrenle giriş yapabilirsin.',
         });
 
         try {
@@ -333,12 +356,13 @@
       } catch (error) {
         setAuthState(statusNode, summaryNode, detailNode, {
           variant: 'error',
-          status: 'Sifre guncellenemedi',
-          summary: 'Sifren kaydedilemedi.',
+          title: 'Şifre güncellenemedi',
+          status: 'Şifre güncellenemedi',
+          summary: 'Girdiğin şifreler kabul edilmedi.',
           detail: humanizeAuthError(error instanceof Error ? error.message : '', 'reset'),
         });
       } finally {
-        setButtonBusy(submitNode, 'Guncelleniyor...', 'Sifreyi guncelle', false);
+        setButtonBusy(submitNode, 'Güncelleniyor...', 'Şifreyi güncelle', false);
       }
     });
   }
@@ -352,9 +376,10 @@
     configureAppLink(openButton);
     setAuthState(statusNode, summaryNode, detailNode, {
       variant: 'warning',
-      status: 'Baglanti isleniyor',
-      summary: 'E-posta dogrulama istegin kontrol ediliyor.',
-      detail: 'Islem tamamlaninca sonucu burada goreceksin.',
+      title: 'Bağlantı işleniyor',
+      status: 'Bağlantı işleniyor',
+      summary: 'E-posta doğrulama isteğin kontrol ediliyor.',
+      detail: 'İşlem tamamlanınca sonucu burada göreceksin.',
     });
 
     try {
@@ -362,9 +387,10 @@
 
       setAuthState(statusNode, summaryNode, detailNode, {
         variant: 'success',
-        status: 'Mail dogrulandi',
-        summary: 'Hesabin basariyla dogrulandi.',
-        detail: 'Istersen simdi uygulamaya donup giris yapabilirsin.',
+        title: 'Mail doğrulandı',
+        status: 'Mail doğrulandı',
+        summary: 'Hesabın başarıyla doğrulandı.',
+        detail: 'İstersen şimdi uygulamaya dönüp giriş yapabilirsin.',
       });
 
       try {
@@ -375,8 +401,9 @@
     } catch (error) {
       setAuthState(statusNode, summaryNode, detailNode, {
         variant: 'error',
-        status: 'Dogrulama tamamlanamadi',
-        summary: 'Mail dogrulama baglantisi kullanilamadi.',
+        title: 'Doğrulama tamamlanamadı',
+        status: 'Bağlantı kullanılamıyor',
+        summary: 'Mail doğrulama bağlantısı kullanılamadı.',
         detail: humanizeAuthError(error instanceof Error ? error.message : '', 'verify'),
       });
     }
@@ -424,8 +451,31 @@
     window.location.replace(nextUrl);
   }
 
+  function bootLandingMock() {
+    const viewer = document.querySelector('[data-mock-viewer]');
+    const label = document.querySelector('[data-mock-label]');
+
+    if (!viewer || !label) {
+      return;
+    }
+
+    const showAlternateLabel = () => {
+      label.textContent = 'Eşleş  ↔  İzle';
+    };
+
+    const showPrimaryLabel = () => {
+      label.textContent = 'İzle  ↔  Eşleş';
+    };
+
+    viewer.addEventListener('pointerenter', showAlternateLabel);
+    viewer.addEventListener('pointerleave', showPrimaryLabel);
+    viewer.addEventListener('focus', showAlternateLabel);
+    viewer.addEventListener('blur', showPrimaryLabel);
+  }
+
   async function main() {
     bootPolicyPages();
+    bootLandingMock();
     bootRootAuthFallback();
     await bootAuthPage();
   }

@@ -3,64 +3,55 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>WMatch | Kullanım Şartları</title>
+    <meta name="theme-color" content="#fafaf8" />
     <meta name="description" content="WMatch kullanım şartları ve platform kuralları." />
+    <title>WMatch | Kullanım Şartları</title>
+    <link rel="icon" type="image/png" href="./assets/wmatch/icons/wmatch-app-icon.png" />
     <link rel="stylesheet" href="./assets/styles.css" />
     <script src="./assets/config.js" defer></script>
     <script src="./assets/app.js" defer></script>
   </head>
   <body>
-    <header class="site-header">
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header utility-header">
       <div class="site-header-inner">
-        <a class="brand" href="./index.html">
-          <span class="brand-mark">W</span>
-          <span class="brand-copy">WMatch<small>Kullanım Şartları</small></span>
+        <a class="brand" href="./index.html" aria-label="WMatch ana sayfa">
+          <img class="brand-icon" src="./assets/wmatch/icons/wmatch-app-icon.png" width="44" height="44" alt="" />
+          <span class="brand-name">WMatch</span>
         </a>
+        <nav class="utility-nav" aria-label="Yardımcı sayfalar">
+          <a href="./index.html">Ana Sayfa</a>
+          <a href="./privacy.html">Gizlilik</a>
+          <a href="./child-safety.html">Çocuk Güvenliği</a>
+          <a href="./account-deletion.html">Hesap Silme</a>
+        </nav>
+        <details class="utility-menu"><summary>Menü</summary><nav aria-label="Mobil yardımcı sayfalar"><a href="./index.html">Ana Sayfa</a><a href="./privacy.html">Gizlilik</a><a href="./child-safety.html">Çocuk Güvenliği</a><a href="./account-deletion.html">Hesap Silme</a><a href="./terms.html" aria-current="page">Şartlar</a><a href="./support.html">Destek</a></nav></details>
       </div>
     </header>
 
-    <main class="section">
-      <div class="page-shell">
-        <div class="section-heading">
-          <h2>Kullanım Şartları</h2>
-          <p class="policy-intro">
-            WMatch yalnızca 18 yaş ve üzeri kullanıcılar içindir. Uygulamayı kullanarak bu şartları kabul etmiş sayılırsın.
-          </p>
-        </div>
-
-        <div class="detail-grid">
-          <article class="detail-card">
-            <h3>1. Hesap sorumluluğu</h3>
-            <ul class="bullet-list">
-              <li>Doğru ve güncel bilgi vermelisin.</li>
-              <li>Hesap güvenliğinden ve cihazındaki oturumdan sen sorumlusun.</li>
-            </ul>
-          </article>
-
-          <article class="detail-card">
-            <h3>2. Yasak davranışlar</h3>
-            <ul class="bullet-list">
-              <li>Taciz, tehdit, nefret söylemi, çocuk istismarı, spam ve sahte etkileşim yasaktır.</li>
-              <li>Otomasyon, scraping, kötüye kullanım ve servis istikrarını bozan trafik yasaktır.</li>
-            </ul>
-          </article>
-
-          <article class="detail-card">
-            <h3>3. İçerik ve yaptırım</h3>
-            <ul class="bullet-list">
-              <li>Topluluk güvenliğini ihlal eden hesaplar askıya alınabilir veya kalıcı kapatılabilir.</li>
-              <li>Gerekli durumlarda mesajlaşma ve eşleşme yetkileri sınırlandırılabilir.</li>
-            </ul>
-          </article>
-
-          <article class="detail-card">
-            <h3>4. İletişim</h3>
-            <p>
-              Sorular ve hukuki başvurular için:
-              <br />
-              <a data-support-email-link href="#"><span data-support-email>support@wmatch.app</span></a>
-            </p>
-          </article>
+    <main class="utility-main" id="main-content">
+      <div class="utility-shell">
+        <header class="utility-heading">
+          <h1>Kullanım Şartları</h1>
+          <p class="utility-intro">WMatch yalnızca 18 yaş ve üzeri kullanıcılar içindir. Uygulamayı kullanarak bu şartları kabul etmiş sayılırsın.</p>
+        </header>
+        <div class="legal-grid">
+          <section class="legal-card">
+            <h2>1. Hesap sorumluluğu</h2>
+            <ul class="legal-list"><li>Doğru ve güncel bilgi vermelisin.</li><li>Hesap güvenliğinden ve cihazındaki oturumdan sen sorumlusun.</li></ul>
+          </section>
+          <section class="legal-card">
+            <h2>2. Yasak davranışlar</h2>
+            <ul class="legal-list"><li>Taciz, tehdit, nefret söylemi, çocuk istismarı, spam ve sahte etkileşim yasaktır.</li><li>Otomasyon, scraping, kötüye kullanım ve servis istikrarını bozan trafik yasaktır.</li></ul>
+          </section>
+          <section class="legal-card">
+            <h2>3. İçerik ve yaptırım</h2>
+            <ul class="legal-list"><li>Topluluk güvenliğini ihlal eden hesaplar askıya alınabilir veya kalıcı kapatılabilir.</li><li>Gerekli durumlarda mesajlaşma ve eşleşme yetkileri sınırlandırılabilir.</li></ul>
+          </section>
+          <section class="legal-card">
+            <h2>4. İletişim</h2>
+            <p>Sorular ve hukuki başvurular için:<br /><a data-support-email-link href="mailto:support@wmatch.app"><span data-support-email>support@wmatch.app</span></a></p>
+          </section>
         </div>
       </div>
     </main>
