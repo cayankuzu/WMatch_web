@@ -4,9 +4,9 @@
     resetDeepLinkBase: 'wmatch://auth/reset-password',
     supabaseUrl: '',
     supabaseAnonKey: '',
-    supportEmail: 'support@wmatch.app',
-    privacyEmail: 'privacy@wmatch.app',
-    safetyEmail: 'safety@wmatch.app',
+    supportEmail: 'memodee333@gmail.com',
+    privacyEmail: 'memodee333@gmail.com',
+    safetyEmail: 'memodee333@gmail.com',
     appStoreUrl: '#',
     playStoreUrl: '#',
   };
