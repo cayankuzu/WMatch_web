@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d0c11" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      name="description"
+      content="WMatch paylaşım önizlemesi — uygulama indirmeden içeriği gör; eşleşmek ve sohbet etmek için hesabını oluştur."
+    />
+    <meta property="og:title" content="WMatch | Film ve Dizi Zevkine Göre Eşleş" />
+    <meta
+      property="og:description"
+      content="Ortak film ve dizi zevkine göre eşleşen 18+ sosyal keşif uygulaması."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://cayankuzu.github.io/WMatch_web/assets/wmatch/icons/wmatch-app-icon.png" />
+    <meta property="og:locale" content="tr_TR" />
+    <title>WMatch | Paylaşım Önizlemesi</title>
+    <link rel="icon" type="image/png" href="../assets/wmatch/icons/wmatch-app-icon.png" />
+    <style>
+      :root {
+        --bg: #0d0c11;
+        --surface: #16141f;
+        --surface-elevated: #1e1b2b;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f7f6fb;
+        --muted: #b0acc2;
+        --primary: #d90416;
+        --primary-soft: #ff5c6c;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+        background: radial-gradient(circle at 50% -10%, rgba(217, 4, 22, 0.24), transparent 55%), var(--bg);
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 16px 40px;
+      }
+      .shell {
+        width: 100%;
+        max-width: 440px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 18px;
+      }
+      .brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        background: rgba(217, 4, 22, 0.16);
+        color: var(--primary-soft);
+        border: 1px solid rgba(255, 92, 108, 0.3);
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+      .hero {
+        position: relative;
+        background: linear-gradient(160deg, #1d1831 0%, #110f19 100%);
+        padding: 28px 20px 22px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+      }
+      .poster {
+        width: 172px;
+        aspect-ratio: 2 / 3;
+        border-radius: 16px;
+        object-fit: cover;
+        background: var(--surface-elevated);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+        display: none;
+      }
+      .avatar {
+        width: 88px;
+        height: 88px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #d90416, #ff5c6c);
+        color: #fff;
+        font-size: 34px;
+        font-weight: 800;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 12px 30px rgba(217, 4, 22, 0.42);
+      }
+      h1 {
+        margin: 0;
+        font-size: 24px;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+      }
+      .subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .btn {
+        width: 100%;
+        min-height: 48px;
+        border-radius: 14px;
+        border: 1px solid transparent;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: transform 0.12s ease, opacity 0.12s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-primary {
+        background: linear-gradient(135deg, #d90416, #b80312);
+        color: #fff;
+      }
+      .btn-secondary {
+        background: var(--surface-elevated);
+        border-color: var(--border);
+        color: var(--text);
+      }
+      .gate-box {
+        display: none;
+        background: rgba(217, 4, 22, 0.12);
+        border: 1px solid rgba(255, 92, 108, 0.35);
+        border-radius: 16px;
+        padding: 16px;
+        gap: 10px;
+        flex-direction: column;
+      }
+      .gate-box.visible { display: flex; }
+      .gate-title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .gate-desc {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .meta-note {
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .meta-note a { color: var(--primary-soft); text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="../index.html">
+          <img src="../assets/wmatch/icons/wmatch-app-icon.png" alt="" width="34" height="34" />
+          <span>WMatch</span>
+        </a>
+        <span class="pill">Önizleme · 18+</span>
+      </header>
+
+      <article class="card" aria-live="polite">
+        <section class="hero">
+          <img id="poster" class="poster" alt="" loading="eager" />
+          <div id="avatar" class="avatar" aria-hidden="true"></div>
+          <h1 id="title">WMatch Paylaşımı</h1>
+          <p id="subtitle" class="subtitle">
+            Film ve dizi zevkine göre eşleşen insanların buluşma noktası.
+          </p>
+        </section>
+
+        <section class="body">
+          <button id="primaryAction" type="button" class="btn btn-primary">
+            WMatch'te devam et
+          </button>
+
+          <div id="authGate" class="gate-box" role="region" aria-label="Hesap gerekli">
+            <p class="gate-title">Aksiyon almak için WMatch hesabı gerekli</p>
+            <p class="gate-desc">
+              Bu paylaşımı uygulama indirmeden görüntüleyebilirsin. Beğenmek, uyum skorunu görmek
+              veya sohbet başlatmak için WMatch uygulamasını açıp hesabını oluştur.
+            </p>
+            <a id="openAppLink" class="btn btn-primary" href="wmatch://">WMatch Uygulamasında Aç</a>
+            <a class="btn btn-secondary" href="https://apps.apple.com/app/id6779453259" rel="noopener">App Store'dan indir</a>
+            <a class="btn btn-secondary" href="../index.html">WMatch hakkında (Android yakında)</a>
+          </div>
+        </section>
+      </article>
+
+      <p class="meta-note">
+        Bu önizlemedeki bilgiler bağlantıyı paylaşan kişiden gelir, WMatch tarafından doğrulanmaz.<br />
+        <a href="../privacy.html">Gizlilik</a> ·
+        <a href="../terms.html">Kullanım Şartları</a>
+      </p>
+    </main>
+
+    <script>
+      (function () {
+        // The link carries film facts or a username only; everything is set as text.
+        var params = new URLSearchParams(window.location.search);
+        var type = params.get('type');
+        var clamp = function (val, max) {
+          return (val || '').replace(/s+/g, ' ').trim().slice(0, max);
+        };
+        var posterEl = document.getElementById('poster');
+        var avatarEl = document.getElementById('avatar');
+        var titleEl = document.getElementById('title');
+        var subtitleEl = document.getElementById('subtitle');
+        var primaryBtn = document.getElementById('primaryAction');
+        var authGate = document.getElementById('authGate');
+
+        primaryBtn.addEventListener('click', function () {
+          authGate.classList.add('visible');
+          authGate.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        if (type === 'media') {
+          var mediaTitle = clamp(params.get('t'), 80) || 'Seçili içerik';
+          var year = clamp(params.get('y'), 4);
+          var kind = params.get('mt') === 'tv' ? 'dizi' : 'film';
+          var posterPath = clamp(params.get('p'), 120);
+
+          document.title = mediaTitle + ' · WMatch';
+          titleEl.textContent = /^d{4}$/.test(year) ? mediaTitle + ' (' + year + ')' : mediaTitle;
+          subtitleEl.textContent = 'WMatch üzerinden paylaşılan bir ' + kind + '. Aynı zevki paylaşan kişilerle eşleşmek için hesap gerekir.';
+
+          if (/^/[A-Za-z0-9_-]+.(?:jpg|jpeg|png|webp)$/.test(posterPath)) {
+            posterEl.src = 'https://image.tmdb.org/t/p/w500' + posterPath;
+            posterEl.alt = mediaTitle;
+            posterEl.style.display = 'block';
+          }
+          return;
+        }
+
+        if (type === 'profile') {
+          var username = clamp(params.get('u'), 40);
+          if (!/^[A-Za-z0-9._-]{1,40}$/.test(username)) {
+            return;
+          }
+          document.title = '@' + username + ' · WMatch';
+          avatarEl.textContent = username.charAt(0).toUpperCase();
+          avatarEl.style.display = 'flex';
+          titleEl.textContent = '@' + username;
+          subtitleEl.textContent = 'Bir WMatch üyesi. Profilini görmek ve uyumunuzu öğrenmek için hesap gerekir.';
+        }
+      })();
+    </script>
+  </body>
+</html>
