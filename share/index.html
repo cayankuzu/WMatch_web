@@ -246,7 +246,7 @@
         var params = new URLSearchParams(window.location.search);
         var type = params.get('type');
         var clamp = function (val, max) {
-          return (val || '').replace(/s+/g, ' ').trim().slice(0, max);
+          return (val || '').replace(/\s+/g, ' ').trim().slice(0, max);
         };
         var posterEl = document.getElementById('poster');
         var avatarEl = document.getElementById('avatar');
@@ -267,10 +267,10 @@
           var posterPath = clamp(params.get('p'), 120);
 
           document.title = mediaTitle + ' · WMatch';
-          titleEl.textContent = /^d{4}$/.test(year) ? mediaTitle + ' (' + year + ')' : mediaTitle;
+          titleEl.textContent = /^\d{4}$/.test(year) ? mediaTitle + ' (' + year + ')' : mediaTitle;
           subtitleEl.textContent = 'WMatch üzerinden paylaşılan bir ' + kind + '. Aynı zevki paylaşan kişilerle eşleşmek için hesap gerekir.';
 
-          if (/^/[A-Za-z0-9_-]+.(?:jpg|jpeg|png|webp)$/.test(posterPath)) {
+          if (/^\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/.test(posterPath)) {
             posterEl.src = 'https://image.tmdb.org/t/p/w500' + posterPath;
             posterEl.alt = mediaTitle;
             posterEl.style.display = 'block';
