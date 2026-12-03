@@ -8,6 +8,10 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex,nofollow" />
     <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' https://image.tmdb.org; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta
       name="description"
       content="WMatch paylaşım önizlemesi — uygulama indirmeden içeriği gör; eşleşmek ve sohbet etmek için hesabını oluştur."
     />
@@ -271,6 +275,9 @@
           subtitleEl.textContent = 'WMatch üzerinden paylaşılan bir ' + kind + '. Aynı zevki paylaşan kişilerle eşleşmek için hesap gerekir.';
 
           if (/^\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/.test(posterPath)) {
+            posterEl.onerror = function () {
+              posterEl.style.display = 'none';
+            };
             posterEl.src = 'https://image.tmdb.org/t/p/w500' + posterPath;
             posterEl.alt = mediaTitle;
             posterEl.style.display = 'block';
