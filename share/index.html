@@ -213,6 +213,7 @@
         <section class="hero">
           <img id="poster" class="poster" alt="" loading="eager" />
           <div id="avatar" class="avatar" aria-hidden="true"></div>
+          <div id="scoreBadge" class="pill" style="display:none;font-size:15px;padding:8px 16px;"></div>
           <h1 id="title">WMatch Paylaşımı</h1>
           <p id="subtitle" class="subtitle">
             Film ve dizi zevkine göre eşleşen insanların buluşma noktası.
@@ -254,42 +255,73 @@
         };
         var posterEl = document.getElementById('poster');
         var avatarEl = document.getElementById('avatar');
+        var scoreBadgeEl = document.getElementById('scoreBadge');
         var titleEl = document.getElementById('title');
         var subtitleEl = document.getElementById('subtitle');
         var primaryBtn = document.getElementById('primaryAction');
+        var openAppLink = document.getElementById('openAppLink');
         var authGate = document.getElementById('authGate');
 
+        if (openAppLink && window.location.search) {
+          openAppLink.href = 'wmatch://share' + window.location.search;
+        }
         primaryBtn.addEventListener('click', function () {
           authGate.classList.add('visible');
           authGate.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
 
+        var showPoster = function (posterPath, altText) {
+          if (/^\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/.test(posterPath)) {
+            posterEl.onerror = function () { posterEl.style.display = 'none'; };
+            posterEl.src = 'https://image.tmdb.org/t/p/w500' + posterPath;
+            posterEl.alt = altText;
+            posterEl.style.display = 'block';
+          }
+        };
+
         if (type === 'media') {
           var mediaTitle = clamp(params.get('t'), 80) || 'Seçili içerik';
           var year = clamp(params.get('y'), 4);
           var kind = params.get('mt') === 'tv' ? 'dizi' : 'film';
-          var posterPath = clamp(params.get('p'), 120);
-
           document.title = mediaTitle + ' · WMatch';
           titleEl.textContent = /^\d{4}$/.test(year) ? mediaTitle + ' (' + year + ')' : mediaTitle;
           subtitleEl.textContent = 'WMatch üzerinden paylaşılan bir ' + kind + '. Aynı zevki paylaşan kişilerle eşleşmek için hesap gerekir.';
+          showPoster(clamp(params.get('p'), 120), mediaTitle);
+          return;
+        }
 
-          if (/^\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/.test(posterPath)) {
-            posterEl.onerror = function () {
-              posterEl.style.display = 'none';
-            };
-            posterEl.src = 'https://image.tmdb.org/t/p/w500' + posterPath;
-            posterEl.alt = mediaTitle;
-            posterEl.style.display = 'block';
-          }
+        if (type === 'match') {
+          var a = clamp(params.get('a'), 40) || 'sen';
+          var b = clamp(params.get('b'), 40) || 'eslesme';
+          var score = Math.max(0, Math.min(100, parseInt(params.get('s') || '0', 10) || 0));
+          var count = Math.max(0, parseInt(params.get('c') || '0', 10) || 0);
+          var genre = clamp(params.get('g'), 32);
+          document.title = '@' + a + ' × @' + b + ' · %' + score + ' Sinema Uyumu';
+          scoreBadgeEl.textContent = '%' + score + ' Sinema Uyumu';
+          scoreBadgeEl.style.display = 'inline-flex';
+          titleEl.textContent = '@' + a + ' × @' + b;
+          subtitleEl.textContent = count + ' ortak yapım' + (genre ? ' · En güçlü ortak tür: ' + genre : '') + '. Kendi Letterboxd uyumunu WMatch\'te gör!';
+          showPoster(clamp(params.get('p'), 120), titleEl.textContent);
+          return;
+        }
+
+        if (type === 'dna') {
+          var handle = clamp(params.get('u'), 40);
+          var avg = clamp(params.get('avg'), 6);
+          var topGenre = clamp(params.get('g'), 32);
+          if (!/^[A-Za-z0-9._-]{1,40}$/.test(handle)) return;
+          document.title = '@' + handle + ' · Sinema DNA Kartı';
+          scoreBadgeEl.textContent = avg ? 'Sinema DNA · ★ ' + avg : 'Sinema DNA Kartı';
+          scoreBadgeEl.style.display = 'inline-flex';
+          titleEl.textContent = '@' + handle;
+          subtitleEl.textContent = (topGenre ? 'Favori tür: ' + topGenre + ' · ' : '') + 'WMatch\'te film uyumumuzu ölç!';
+          showPoster(clamp(params.get('p'), 120), '@' + handle);
           return;
         }
 
         if (type === 'profile') {
           var username = clamp(params.get('u'), 40);
-          if (!/^[A-Za-z0-9._-]{1,40}$/.test(username)) {
-            return;
-          }
+          if (!/^[A-Za-z0-9._-]{1,40}$/.test(username)) return;
           document.title = '@' + username + ' · WMatch';
           avatarEl.textContent = username.charAt(0).toUpperCase();
           avatarEl.style.display = 'flex';
