@@ -221,20 +221,15 @@
         </section>
 
         <section class="body">
-          <button id="primaryAction" type="button" class="btn btn-primary">
-            WMatch'te devam et
-          </button>
-
-          <div id="authGate" class="gate-box" role="region" aria-label="Hesap gerekli">
-            <p class="gate-title">Aksiyon almak için WMatch hesabı gerekli</p>
-            <p class="gate-desc">
-              Bu paylaşımı uygulama indirmeden görüntüleyebilirsin. Beğenmek, uyum skorunu görmek
-              veya sohbet başlatmak için WMatch uygulamasını açıp hesabını oluştur.
-            </p>
-            <a id="openAppLink" class="btn btn-primary" href="wmatch://">WMatch Uygulamasında Aç</a>
-            <a class="btn btn-secondary" href="https://apps.apple.com/app/id6779453259" rel="noopener">App Store'dan indir</a>
-            <a class="btn btn-secondary" href="../index.html">WMatch hakkında (Android yakında)</a>
-          </div>
+          <a id="openAppLink" class="btn btn-primary" href="wmatch://">
+            WMatch Uygulamasında Aç
+          </a>
+          <a class="btn btn-secondary" href="https://apps.apple.com/app/id6779453259" rel="noopener">
+            App Store'dan indir
+          </a>
+          <a class="btn btn-secondary" href="../index.html">
+            WMatch'i keşfet
+          </a>
         </section>
       </article>
 
@@ -258,17 +253,11 @@
         var scoreBadgeEl = document.getElementById('scoreBadge');
         var titleEl = document.getElementById('title');
         var subtitleEl = document.getElementById('subtitle');
-        var primaryBtn = document.getElementById('primaryAction');
         var openAppLink = document.getElementById('openAppLink');
-        var authGate = document.getElementById('authGate');
 
         if (openAppLink && window.location.search) {
           openAppLink.href = 'wmatch://share' + window.location.search;
         }
-        primaryBtn.addEventListener('click', function () {
-          authGate.classList.add('visible');
-          authGate.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
 
         var showPoster = function (posterPath, altText) {
           if (/^\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/.test(posterPath)) {

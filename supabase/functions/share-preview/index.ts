@@ -47,13 +47,19 @@ Deno.serve((req) => {
     const title = clamp(params.get('t'), 80) || 'Seçili içerik';
     const year = /^\d{4}$/.test(clamp(params.get('y'), 4)) ? clamp(params.get('y'), 4) : '';
     const poster = sanitizePoster(params.get('p'));
+    const backdrop = sanitizePoster(params.get('b'));
     cleanParams.set('type', 'media');
     if (/^\d{1,9}$/.test(id)) cleanParams.set('id', id);
     cleanParams.set('mt', mt);
     cleanParams.set('t', title);
     if (year) cleanParams.set('y', year);
-    if (poster) {
-      cleanParams.set('p', poster);
+    if (poster) cleanParams.set('p', poster);
+    if (backdrop) cleanParams.set('b', backdrop);
+    if (backdrop) {
+      ogImage = `https://image.tmdb.org/t/p/w1280${backdrop}`;
+      imageWidth = '1280';
+      imageHeight = '720';
+    } else if (poster) {
       ogImage = `https://image.tmdb.org/t/p/w780${poster}`;
       imageWidth = '780';
       imageHeight = '1170';
@@ -64,9 +70,22 @@ Deno.serve((req) => {
       : `WMatch'te paylaşılan film: ${title}. Aynı zevki paylaşanlarla eşleşmek için dokun.`;
   } else if (type === 'profile') {
     const username = sanitizeHandle(params.get('u'));
+    const backdrop = sanitizePoster(params.get('b'));
+    const poster = sanitizePoster(params.get('p'));
     if (username) {
       cleanParams.set('type', 'profile');
       cleanParams.set('u', username);
+      if (backdrop) {
+        cleanParams.set('b', backdrop);
+        ogImage = `https://image.tmdb.org/t/p/w1280${backdrop}`;
+        imageWidth = '1280';
+        imageHeight = '720';
+      } else if (poster) {
+        cleanParams.set('p', poster);
+        ogImage = `https://image.tmdb.org/t/p/w780${poster}`;
+        imageWidth = '780';
+        imageHeight = '1170';
+      }
       ogTitle = `@${username} · WMatch Profili`;
       ogDescription = `@${username} ile film ve dizi uyumunu gör, ortak zevklerden sohbete başla.`;
     }
@@ -77,14 +96,20 @@ Deno.serve((req) => {
     const count = Math.max(0, Number.parseInt(params.get('c') ?? '0', 10) || 0);
     const genre = clamp(params.get('g'), 32);
     const poster = sanitizePoster(params.get('p'));
+    const backdrop = sanitizePoster(params.get('bd'));
     cleanParams.set('type', 'match');
     cleanParams.set('a', a);
     cleanParams.set('b', b);
     cleanParams.set('s', String(score));
     cleanParams.set('c', String(count));
     if (genre) cleanParams.set('g', genre);
-    if (poster) {
-      cleanParams.set('p', poster);
+    if (poster) cleanParams.set('p', poster);
+    if (backdrop) cleanParams.set('bd', backdrop);
+    if (backdrop) {
+      ogImage = `https://image.tmdb.org/t/p/w1280${backdrop}`;
+      imageWidth = '1280';
+      imageHeight = '720';
+    } else if (poster) {
       ogImage = `https://image.tmdb.org/t/p/w780${poster}`;
       imageWidth = '780';
       imageHeight = '1170';
@@ -98,13 +123,19 @@ Deno.serve((req) => {
     const avg = clamp(params.get('avg'), 6);
     const genre = clamp(params.get('g'), 32);
     const poster = sanitizePoster(params.get('p'));
+    const backdrop = sanitizePoster(params.get('b'));
     if (u) {
       cleanParams.set('type', 'dna');
       cleanParams.set('u', u);
       if (avg) cleanParams.set('avg', avg);
       if (genre) cleanParams.set('g', genre);
-      if (poster) {
-        cleanParams.set('p', poster);
+      if (poster) cleanParams.set('p', poster);
+      if (backdrop) cleanParams.set('b', backdrop);
+      if (backdrop) {
+        ogImage = `https://image.tmdb.org/t/p/w1280${backdrop}`;
+        imageWidth = '1280';
+        imageHeight = '720';
+      } else if (poster) {
         ogImage = `https://image.tmdb.org/t/p/w780${poster}`;
         imageWidth = '780';
         imageHeight = '1170';
